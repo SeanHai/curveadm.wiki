@@ -28,17 +28,17 @@ harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 month
 ***@***:/mnt/whs02/log$ sudo  docker image ls   |grep local
  127.0.0.1:5000/curvefs                           release2.4-beta2_local                       5717f16d4bec   13 months ago   1.84GB
 ```
-
-更多详情可参考可[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)
-
 - 上传镜像
 ```
 docker push 127.0.0.1:5000/curvefs:release2.4-beta2_local
 ```
+
+更多详情可参考[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)
+
 ## 修改镜像
 修改client.yaml以及topology.yaml中的镜像路径(container_image)为本地仓库镜像路径(127.0.0.1:5000/curvefs:release2.4-beta2_local)
 
-备注: topology.yaml以及client.yaml分别是curvefs的服务端以及客户端的一键部署文件(详情参考[CurveAdm部署文档](https://github.com/opencurve/curveadm/wiki))
+备注: topology.yaml以及client.yaml分别是curvefs的服务端以及客户端的一键部署文件，下文有介绍(详情参考[CurveAdm部署文档](https://github.com/opencurve/curveadm/wiki))
 
 # 部署
 ## 安装curveadm
@@ -75,7 +75,7 @@ topology.yaml可以参考如下：
 ```
 kind: curvefs
 global:
-  container_image:harbor.cloud.netease.com/curve  ## 修改为本地镜像
+  container_image: 127.0.0.1:5000/curvefs:release2.4-beta2_local  ## 修改为本地镜像
 ```
 至于其他的配置项请参考上述CurveFS集群部署文档
 
@@ -83,6 +83,6 @@ global:
 参见文档 [部署 CurveFS 客户端](https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment)
 client.yaml参考如下：
 ```
-container_image: ## 修改为本地镜像
+container_image: 127.0.0.1:5000/curvefs:release2.4-beta2_local ## 修改为本地镜像
 ```
 至于其他的配置项请参考上述CurveFS集群部署文档
