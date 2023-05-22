@@ -16,7 +16,7 @@ sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ## 安装curveadm
 curveadm是curve部署工具，有外网的机器可以一键安装，具体安装参见[curveadm安装](https://github.com/opencurve/curveadm/wiki/install-curveadm#%E5%AE%89%E8%A3%85-curveadm)
 
-但由于这里是内网环境，所以需按如下步骤操作：
+但由于本文是介绍内网环境的部署，所以需按如下步骤操作：
 - 下载curveadm到本地可访问外网机器 
 把 [curvadm](https://curveadm.nos-eastchina1.126.net/release/curveadm-v0.2.0.tar.gz) 先下载下来
 
