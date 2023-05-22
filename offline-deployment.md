@@ -1,7 +1,9 @@
 # 离线环境准备
 ## Curve镜像准备
-下载Curve标准镜像(如:harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)到本地
-http://[registry.jsrcb/netease/curve/curvefs:release2.4-beta2](http://registry.jsrcb/netease/curve/curvefs:release2.4-beta2) 测试环境
+下载Curve标准镜像(如:harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)到本地环境(可访问外网的机器)
+```
+sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
+```
 ## 本地镜像仓库搭建
 可参照[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)， 搭建本地仓库, 并把Curve镜像上传到本地仓库
 ## 修改镜像
