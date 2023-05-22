@@ -69,20 +69,19 @@ export PATH=~/.curveadm/bin:$PATH
 
 ## CurveFS服务端部署
 
-参见文档 [CurveFS集群部署](https://github.com/opencurve/curveadm/wiki/curvefs-cluster-deployment)
+需修改topology.yaml中的镜像为本地镜像,如下：
 
-topology.yaml可以参考如下：
 ```
 kind: curvefs
 global:
   container_image: 127.0.0.1:5000/curvefs:release2.4-beta2_local  ## 修改为本地镜像
 ```
-至于其他的配置项请参考上述CurveFS集群部署文档
+至于其他的配置项请参考文档 [CurveFS集群部署](https://github.com/opencurve/curveadm/wiki/curvefs-cluster-deployment)
 
 ## client端部署
-参见文档 [部署 CurveFS 客户端](https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment)
-client.yaml参考如下：
+需修改client.yaml中的镜像为本地镜像,如下：
 ```
 container_image: 127.0.0.1:5000/curvefs:release2.4-beta2_local ## 修改为本地镜像
 ```
-至于其他的配置项请参考上述CurveFS集群部署文档
+
+至于其他的配置项请参考文档 [部署 CurveFS 客户端](https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment)
