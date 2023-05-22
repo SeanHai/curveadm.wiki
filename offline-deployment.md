@@ -4,6 +4,31 @@
 ```
 sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ```
+## 打包镜像并导出到本地仓库节点
+
+- 打包镜像
+```
+// 查看下载到的curve镜像
+***@****:/$ sudo  docker image ls 
+harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
+
+// 打包镜像
+***@****:/$ sudo  docker save -o curve_release2.4-beta2.tar 5717f16d4bec
+```
+- 拷贝镜像到本地仓库节点
+```
+scp srchost:/curve_release2.4-beta2.tar  desthost:/
+```
+- 导出镜像
+
+```
+docker load --input curve_release2.4-beta2.tar
+
+// 查看导出的镜像
+***@****:/$ sudo  docker image ls 
+harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
+```
+
 ## 本地镜像仓库搭建
 
 使用docker-registry来进行本地仓库的搭建，搭建完本地仓库后, 把前面步骤中下载的Curve镜像上传到本地仓库。主要有以下几步：
