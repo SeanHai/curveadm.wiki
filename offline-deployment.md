@@ -5,9 +5,8 @@
 sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ```
 ## 本地镜像仓库搭建
-更多详情可参考可[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)，搭建本地仓库, 并把Curve镜像上传到本地仓库。
 
-使用docker-registry来进行本地仓库的搭建，搭建完本地仓库后, 把上述步骤中下载的Curve镜像上传到本地仓库。主要有以下几步：
+使用docker-registry来进行本地仓库的搭建，搭建完本地仓库后, 把前面步骤中下载的Curve镜像上传到本地仓库。主要有以下几步：
 
 - 运行 docker-registry
 ```
