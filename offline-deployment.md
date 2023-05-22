@@ -5,10 +5,39 @@
 sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ```
 ## 本地镜像仓库搭建
-可参照[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)，搭建本地仓库, 并把Curve镜像上传到本地仓库
+更多详情可参考可[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)，搭建本地仓库, 并把Curve镜像上传到本地仓库。
 
+使用docker-registry来进行本地仓库的搭建，搭建完本地仓库后, 把上述步骤中下载的Curve镜像上传到本地仓库。主要有以下几步：
+
+- 运行 docker-registry
+```
+docker run -d -p 5000:5000 --restart=always --name registry registry
+```
+- 标记curve镜像
+
+标记下载到的curve镜像，比如把下载来的镜像(harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)标记为127.0.0.1:5000/curvefs:release2.4-beta2_local
+
+```
+// 查看下载到的curve镜像
+***@****:/$ sudo  docker image ls 
+harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
+
+// 标记镜像(127.0.0.1：本机作为本地仓库；5000：本地仓库服务端口号)
+***@****:/$ sudo docker tag harbor.cloud.netease.com/curve/curvefs:release2.4-beta2  127.0.0.1:5000/curvefs:release2.4-beta2_local
+
+// 查看标记完的镜像
+***@***:/mnt/whs02/log$ sudo  docker image ls   |grep local
+ 127.0.0.1:5000/curvefs                           release2.4-beta2_local                       5717f16d4bec   13 months ago   1.84GB
+```
+
+更多详情可参考可[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)
+
+- 上传镜像
+```
+docker push 127.0.0.1:5000/curvefs:release2.4-beta2_local
+```
 ## 修改镜像
-修改client.yaml以及topology.yaml中的镜像路径(container_image)为本地仓库镜像路径
+修改client.yaml以及topology.yaml中的镜像路径(container_image)为本地仓库镜像路径(127.0.0.1:5000/curvefs:release2.4-beta2_local)
 
 备注: topology.yaml以及client.yaml分别是curvefs的服务端以及客户端的一键部署文件(详情参考[CurveAdm部署文档](https://github.com/opencurve/curveadm/wiki))
 
