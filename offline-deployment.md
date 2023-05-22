@@ -15,10 +15,30 @@ sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 # 部署
 ## 安装curveadm
 curveadm是curve部署工具，可以一键安装，具体安装参见[curveadm安装](https://github.com/opencurve/curveadm/wiki/install-curveadm#%E5%AE%89%E8%A3%85-curveadm)
-由于是内网环境，所以需要把 [curvadm](https://curveadm.nos-eastchina1.126.net/release/curveadm-v0.2.0.tar.gz) 先下载下来，然后cp到服务器解压，然后 mv curveadm ~/.curveadm并将 ～/.curveadm/bin加入环境变量中。
+
+由于是内网环境，所以需按如下步骤操作：
+- 下载curveadm到本地可访问外网机器 
+把 [curvadm](https://curveadm.nos-eastchina1.126.net/release/curveadm-v0.2.0.tar.gz) 先下载下来
+
+- 把Curveadm拷贝到内网安装需安装curve服务的主控机
+
+- 解压Curveadm
+
+- 拷贝执行程序并设置环境变量
+```
+mv curveadm ~/.curveadm
+
+export PATH=~/.curveadm/bin:$PATH
+```
+
+
 ## 主机配置
-其实就是配置curve所属集群(包括服务端以及客户端)有哪些机器，让curveadm这一部署工具知道自己管理着哪些机器。主机配置也很简单，hosts.yaml中添加实际主机名和ip，然后可以一键搞定
-具体配置如文档：[主机管理](https://github.com/opencurve/curveadm/wiki/hosts#%E4%B8%BB%E6%9C%BA%E9%85%8D%E7%BD%AE)
+
+其实就是配置curve所属集群(包括服务端以及客户端)有哪些机器，让curveadm这一部署工具知道自己管理着哪些机器。主机配置也很简单，hosts.yaml中添加实际主机名和ip，然后可以
+一键搞定。
+
+具体配置参考文档：[主机管理](https://github.com/opencurve/curveadm/wiki/hosts#%E4%B8%BB%E6%9C%BA%E9%85%8D%E7%BD%AE)
+
 ## CurveFS服务端部署
 
 参见文档 [CurveFS集群部署](https://github.com/opencurve/curveadm/wiki/curvefs-cluster-deployment)
