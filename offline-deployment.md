@@ -1,30 +1,30 @@
 # 离线环境准备
 ## Curve镜像准备
 下载Curve标准镜像(如:harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)到本地环境(可访问外网的机器)
-```
+```bash
 sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ```
 ## 打包镜像并导出到本地仓库节点
 
 - 打包镜像
-```
-// 查看下载到的curve镜像
+```bash
+# 查看下载到的curve镜像
 ***@****:/$ sudo  docker image ls 
 harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
 
-// 打包镜像
+# 打包镜像
 ***@****:/$ sudo  docker save -o curve_release2.4-beta2.tar 5717f16d4bec
 ```
 - 拷贝镜像到本地仓库节点
-```
-scp srchost:/curve_release2.4-beta2.tar  desthost:/
+```bash
+scp curve_release2.4-beta2.tar  ${desthost}:/path/to/save/image
 ```
 - 导出镜像
 
-```
+```bash
 docker load --input curve_release2.4-beta2.tar
 
-// 查看导出的镜像
+# 查看导出的镜像
 ***@****:/$ sudo  docker image ls 
 harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
 ```
@@ -34,27 +34,27 @@ harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 month
 使用docker-registry来进行本地仓库的搭建，搭建完本地仓库后, 把前面步骤中下载的Curve镜像上传到本地仓库。主要有以下几步：
 
 - 运行 docker-registry
-```
+```bash
 docker run -d -p 5000:5000 --restart=always --name registry registry
 ```
-- 标记curve镜像
+- 标记Curve镜像
 
-标记下载到的curve镜像，比如把下载来的镜像(harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)标记为127.0.0.1:5000/curvefs:release2.4-beta2_local
+标记下载到的Curve镜像，比如把下载来的镜像(harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)标记为127.0.0.1:5000/curvefs:release2.4-beta2_local
 
-```
-// 查看下载到的curve镜像
+```bash
+# 查看下载到的curve镜像
 ***@****:/$ sudo  docker image ls 
 harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
 
-// 标记镜像(127.0.0.1：本机作为本地仓库；5000：本地仓库服务端口号)
+# 标记镜像(127.0.0.1：本机作为本地仓库；5000：本地仓库服务端口号)
 ***@****:/$ sudo docker tag harbor.cloud.netease.com/curve/curvefs:release2.4-beta2  127.0.0.1:5000/curvefs:release2.4-beta2_local
 
-// 查看标记完的镜像
+# 查看标记完的镜像
 ***@***:/mnt/whs02/log$ sudo  docker image ls   |grep local
  127.0.0.1:5000/curvefs                           release2.4-beta2_local                       5717f16d4bec   13 months ago   1.84GB
 ```
 - 上传镜像
-```
+```bash
 docker push 127.0.0.1:5000/curvefs:release2.4-beta2_local
 ```
 
@@ -78,9 +78,10 @@ curveadm是curve部署工具，有外网的机器可以一键安装，具体安�
 - 解压Curveadm
 
 - 拷贝执行程序并设置环境变量
-```
+```bash
 mv curveadm ~/.curveadm
 
+# 可考虑更新到~/.bash_profile进行持久化
 export PATH=~/.curveadm/bin:$PATH
 ```
 
@@ -96,7 +97,7 @@ export PATH=~/.curveadm/bin:$PATH
 
 需修改topology.yaml中的镜像为本地镜像,如下：
 
-```
+```yaml
 kind: curvefs
 global:
   container_image: 127.0.0.1:5000/curvefs:release2.4-beta2_local  ## 修改为本地镜像
@@ -105,7 +106,7 @@ global:
 
 ## client端部署
 需修改client.yaml中的镜像为本地镜像,如下：
-```
+```yaml
 kind: curvefs
 global:
   container_image: 127.0.0.1:5000/curvefs:release2.4-beta2_local ## 修改为本地镜像
