@@ -1,6 +1,6 @@
 # 离线环境准备
 ## Curve镜像准备
-下载Curve官方镜像（如:harbor.cloud.netease.com/curve/curvefs:release2.4-beta2）到本地环境（可访问外网的机器）
+下载Curve官方镜像（如`harbor.cloud.netease.com/curve/curvefs:release2.4-beta2`）到本地环境（可访问外网的机器）
 ```bash
 $ sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ```
