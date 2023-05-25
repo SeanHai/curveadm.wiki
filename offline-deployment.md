@@ -2,30 +2,30 @@
 ## Curve镜像准备
 下载Curve标准镜像(如:harbor.cloud.netease.com/curve/curvefs:release2.4-beta2)到本地环境(可访问外网的机器)
 ```bash
-sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
+$ sudo docker pull harbor.cloud.netease.com/curve/curvefs:release2.4-beta2
 ```
 ## 打包镜像并导出到本地仓库节点
 
 - 打包镜像
 ```bash
 # 查看下载到的curve镜像
-***@****:/$ sudo  docker image ls 
+$ sudo  docker image ls 
 harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
 
 # 打包镜像
-***@****:/$ sudo  docker save -o curve_release2.4-beta2.tar 5717f16d4bec
+$ sudo  docker save -o curve_release2.4-beta2.tar 5717f16d4bec
 ```
 - 拷贝镜像到本地仓库节点
 ```bash
-scp curve_release2.4-beta2.tar  ${desthost}:/path/to/save/image
+$ scp curve_release2.4-beta2.tar  ${desthost}:/path/to/save/image
 ```
 - 导出镜像
 
 ```bash
-docker load --input curve_release2.4-beta2.tar
+$ docker load --input curve_release2.4-beta2.tar
 
 # 查看导出的镜像
-***@****:/$ sudo  docker image ls 
+$ sudo  docker image ls 
 harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
 ```
 
@@ -35,7 +35,7 @@ harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 month
 
 - 运行 docker-registry
 ```bash
-docker run -d -p 5000:5000 --restart=always --name registry registry
+$ docker run -d -p 5000:5000 --restart=always --name registry registry
 ```
 - 标记Curve镜像
 
@@ -43,19 +43,19 @@ docker run -d -p 5000:5000 --restart=always --name registry registry
 
 ```bash
 # 查看下载到的curve镜像
-***@****:/$ sudo  docker image ls 
+$ sudo  docker image ls 
 harbor.cloud.netease.com/curve/curvefs  release2.4-beta2  5717f16d4bec   1 months ago   1.84GB
 
 # 标记镜像(127.0.0.1：本机作为本地仓库；5000：本地仓库服务端口号)
-***@****:/$ sudo docker tag harbor.cloud.netease.com/curve/curvefs:release2.4-beta2  127.0.0.1:5000/curvefs:release2.4-beta2_local
+$ sudo docker tag harbor.cloud.netease.com/curve/curvefs:release2.4-beta2  127.0.0.1:5000/curvefs:release2.4-beta2_local
 
 # 查看标记完的镜像
-***@***:/mnt/whs02/log$ sudo  docker image ls   |grep local
+$ sudo  docker image ls
  127.0.0.1:5000/curvefs                           release2.4-beta2_local                       5717f16d4bec   13 months ago   1.84GB
 ```
 - 上传镜像
 ```bash
-docker push 127.0.0.1:5000/curvefs:release2.4-beta2_local
+$ docker push 127.0.0.1:5000/curvefs:release2.4-beta2_local
 ```
 
 更多详情可参考[私有仓库搭建](https://yeasy.gitbook.io/docker_practice/repository/registry)
@@ -79,10 +79,10 @@ curveadm是curve部署工具，有外网的机器可以一键安装，具体安�
 
 - 拷贝执行程序并设置环境变量
 ```bash
-mv curveadm ~/.curveadm
+$ mv curveadm ~/.curveadm
 
 # 可考虑更新到~/.bash_profile进行持久化
-export PATH=~/.curveadm/bin:$PATH
+$ export PATH=~/.curveadm/bin:$PATH
 ```
 
 
