@@ -69,7 +69,7 @@ $ docker push 127.0.0.1:5000/curvefs:release2.4-beta2_local
 CurveAdm是Curve部署工具，有外网的机器可以一键安装，具体安装参见[CurveAdm安装](https://github.com/opencurve/curveadm/wiki/install-curveadm#%E5%AE%89%E8%A3%85-curveadm)
 
 但由于本文是介绍内网环境的部署，所以需按如下步骤操作：
-- 下载CurveAdm到本地可访问外网机器，下载地址： [CurveAdm](https://curveadm.nos-eastchina1.126.net/release/curveadm-v0.2.0.tar.gz) 
+- 下载CurveAdm到本地可访问外网机器，下载地址（最新版本可咨询Curve社区成员）： [CurveAdm](https://curveadm.nos-eastchina1.126.net/release/curveadm-v0.2.0.tar.gz) 
 - 把CurveAdm拷贝到内网安装需部署Curve集群的主控机
 - 解压CurveAdm
 - 拷贝执行程序并设置环境变量
