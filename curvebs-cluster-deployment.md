@@ -68,6 +68,7 @@ $ vim format.yaml
 ```
 
 ```yaml
+container_image: opencurvedocker/curvebs:v1.2
 host:
   - server-host1
   - server-host2
