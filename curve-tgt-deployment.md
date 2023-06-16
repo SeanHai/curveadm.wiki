@@ -97,19 +97,19 @@ $ curveadm target start --host target-host -c client.yaml
 ---
 
 ```shell
-$ curveadm target add <user>:<volume-name> --host target-host --create --size 10GB
+$ curveadm target add <user>:<volume-name> --host target-host --create --size 10GiB
 ```
 
 * `<user>`: 该卷所属用户名，用户可自行定义
 * `<volume-name>`: 卷名，用户可自行定义
 * `--host`: 将 target 添加到对应主机上的 tgtd 中
 * `--create`：当卷不存在时，则自行创建
-* `--size`: 指定创建卷的大小，默认为 `10GB`
+* `--size`: 指定创建卷的大小，默认为 `10GiB`
 
 > 📢 **注意：**
 >
 > * 卷名必须以 `/` 为起始，如 `/test`、`/curve/test`
-> * 目前卷大小只支持以 `10GB` 为最小单位，即创建的卷大小只能是 10GB、20GB、30GB...，依此类推
+> * 目前卷大小只支持以 `10GiB` 为最小单位，即创建的卷大小只能是 10GiB、20GiB、30GiB...，依此类推
 > * 我们以 `<用户名>:<卷名>` 作为建来存储卷的相关信息，请勿挂载相同的卷
 > * 目前我们一个 target 实例管理一个 CurveBS 卷
 
