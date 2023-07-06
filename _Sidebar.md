@@ -37,12 +37,8 @@
 
 部署监控
 ===
-* [部署 Curve 监控](curve-monitor-deployment)
-
-部署控制台
-===
-* [CurveAdm HTTP Service](curveadm-http-service)
-* [部署 Curve 控制台](curve-website-deployment)
+* [部署 CurveBS 监控](curvebs-monitor-deployment)
+* [部署 CurveFS 监控](curvefs-monitor-deployment)
 
 运维操作
 ===
