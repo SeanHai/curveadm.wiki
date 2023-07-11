@@ -46,6 +46,7 @@
 * [升级服务](upgrade-curve)
 * [迁移服务](migrate-curve)
 * [扩容集群](scale-curve)
+* [集群换盘](change-disk)
 
 错误码
 ===
