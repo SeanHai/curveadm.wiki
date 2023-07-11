@@ -3,13 +3,12 @@
 
 * [第 1 步：环境准备](#第-1-步环境准备)
 * [第 2 步：在中控机上安装 CurveAdm](#第-2-步在中控机上安装-curveadm)
-* [第 3 步：部署 Minio（可选）](#第-3-步部署-minio可选)
-* [第 4 步：导入主机列表](#第-4-步导入主机列表)
-* [第 5 步：准备集群拓扑文件](#第-5-步准备集群拓扑文件)
-* [第 6 步：添加集群并切换集群](#第-6-步添加集群并切换集群)
-* [第 7 步：部署集群](#第-7-步部署集群)
-* [第 8 步：查看集群运行情况](#第-8-步查看集群运行情况)
-* [第 9 步：验证集群健康状态](#第-9-步验证集群健康状态)
+* [第 3 步：导入主机列表](#第-3-步导入主机列表)
+* [第 4 步：准备集群拓扑文件](#第-4-步准备集群拓扑文件)
+* [第 5 步：添加集群并切换集群](#第-5-步添加集群并切换集群)
+* [第 6 步：部署集群](#第-6-步部署集群)
+* [第 7 步：查看集群运行情况](#第-7-步查看集群运行情况)
+* [第 8 步：验证集群健康状态](#第-8-步验证集群健康状态)
 
 第 1 步：环境准备
 ---
@@ -22,37 +21,8 @@
 
 * [安装 CurveAdm](install-curveadm#安装-curveadm)
 
-第 3 步：部署 Minio（可选）
----
 
-该步骤为可选步骤。
-
-由于目前 CurveFS 只支持 S3 作为后端存储，CurveBS 后端即将支持。
-所以你需要部署一个 S3 存储或使用公有云对象存储，如亚马逊 S3、阿里云 OSS、腾讯云 OSS 等。
-下面将展示如果利用 Docker 快速部署一个 [Minio][minio] 来作为 S3 后端存储：
-
-```shell
-$ mkdir minio-data
-$ sudo docker run -d --name minio \
--p 9000:9000 \
--p 9900:9900 \
--v minio-data:/data \
---restart unless-stopped \
-minio/minio server /data --console-address ":9900"
-```
-> 📢 **注意：**
->
-> 运行参数中的 minio-data 为本地路径，你需要在运行 minio 容器之前，提前创建这个目录
-
-> :bulb: **提醒：**
->
-> 以下这些信息将用于 CurveFS 拓扑文件中 [S3 相关配置项][important-config]的填写：
-> * root 用户默认的 `Access Key` 以及 `Secret Key` 都为 `minioadmin`
-> * S3 服务的访问地址为 `http://$IP:9000`， 你需要通过浏览器访问 `http://$IP:9000` 来创建一个桶
-> * 关于部署的更多详细信息，你可以参考 [deploy-minio-standalone][deploy-minio-standalone]
-
-
-第 4 步：导入主机列表
+第 3 步：导入主机列表
 ---
 
 用户需导入部署集群和客户端所需的机器列表，以便在之后的各类配置文件中填写部署服务的主机名，
@@ -86,7 +56,7 @@ hosts:
 $ curveadm hosts commit hosts.yaml
 ```
 
-第 5 步：准备集群拓扑文件
+第 4 步：准备集群拓扑文件
 ---
 
 我们根据常见的场景，给用户准备了不同的拓扑文件模板，用户可根据需求自行选择，并进行编辑调整：
@@ -152,7 +122,7 @@ metaserver_services:
         metaserver.loglevel: 3
 ```
 
-第 6 步：添加集群并切换集群
+第 5 步：添加集群并切换集群
 ---
 
 #### 1. 添加 'my-cluster' 集群，并指定集群拓扑文件
@@ -167,7 +137,7 @@ $ curveadm cluster add my-cluster -f topology.yaml
 $ curveadm cluster checkout my-cluster
 ```
 
-第 7 步：部署集群
+第 6 步：部署集群
 ---
 
 ```shell
@@ -180,7 +150,7 @@ $ curveadm deploy
 >
 > 部署时默认会运行[预检模块][precheck]来提前检测那些可能导致用户部署失败的因素，以提高用户部署的成功率，当出现预检失败时，用户需要根据报告的[错误码][errno]以及其提供的解决方案一步步排除问题, 并最终通过所有预检。当然用户也可以通过添加 `-k` 选项跳过预检，但是这是我们极其不推介的，因为这将给之后的实际部署留下隐患，并产生难以排查的问题。
 
-第 8 步：查看集群运行情况
+第 7 步：查看集群运行情况
 ---
 
 ```shell
@@ -213,7 +183,7 @@ ed4533e903d9  metaserver  server-host3  1/1       a35c30e3143d  Up 45 hours
 * 若想查看其余信息，如监听端口、日志目录、数据目录等，可添加 `-v` 参数
 * 对于同一台主机上的[复制][replicas]服务来说，其状态默认是折叠的，可添加 `-s` 参数来显示每一个副本服务
 
-第 9 步：验证集群健康状态
+第 8 步：验证集群健康状态
 ---
 
 集群服务正常运行，并不意味着集群的健康，所以我们在每一个容器内内置了 `curvefs_tool` 工具。
@@ -232,8 +202,6 @@ $ curvefs_tool status
 
 如果集群健康，在输出的最后会出现 `cluster is healthy` 的字样。
 
-[minio]: https://github.com/minio/minio
-[deploy-minio-standalone]: https://docs.min.io/minio/baremetal/installation/deploy-minio-standalone.html
 [hosts]: https://github.com/opencurve/curveadm/wiki/hosts
 [important-config]: https://github.com/opencurve/curveadm/wiki/topology#curvefs-重要配置项
 [curvefs-stand-alone-topology]: https://github.com/opencurve/curveadm/blob/master/configs/fs/stand-alone/topology.yaml

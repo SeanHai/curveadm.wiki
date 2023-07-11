@@ -3,8 +3,9 @@
 
 * [第 1 步：环境准备](#第-1-步环境准备)
 * [第 2 步：导入主机](#第-2-步导入主机)
-* [第 3 步：准备客户端配置文件](#第-3-步准备客户端配置文件)
-* [第 4 步：挂载 CurveFS 文件系统](#第-4-步挂载-curvefs-文件系统)
+* [第 3 步：部署 Minio（可选）](#第-3-步部署-minio可选)
+* [第 4 步：准备客户端配置文件](#第-4-步准备客户端配置文件)
+* [第 5 步：挂载 CurveFS 文件系统](#第-5-步挂载-curvefs-文件系统)
 * [其他：卸载文件系统](#其他卸载文件系统)
 
 第 1 步：环境准备
@@ -47,7 +48,37 @@ hosts:
 $ curveadm hosts commit hosts.yaml
 ```
 
-第 3 步：准备客户端配置文件
+第 3 步：部署 Minio（可选）
+---
+
+该步骤为可选步骤。
+
+由于目前 CurveFS 只支持 S3 作为后端存储，CurveBS 后端即将支持。
+所以你需要部署一个 S3 存储或使用公有云对象存储，如亚马逊 S3、阿里云 OSS、腾讯云 OSS 等。
+下面将展示如果利用 Docker 快速部署一个 [Minio][minio] 来作为 S3 后端存储：
+
+```shell
+$ mkdir minio-data
+$ sudo docker run -d --name minio \
+-p 9000:9000 \
+-p 9900:9900 \
+-v minio-data:/data \
+--restart unless-stopped \
+minio/minio server /data --console-address ":9900"
+```
+> 📢 **注意：**
+>
+> 运行参数中的 minio-data 为本地路径，你需要在运行 minio 容器之前，提前创建这个目录
+
+> :bulb: **提醒：**
+>
+> 以下这些信息将用于第 4 步的client配置文件中 [S3 相关配置项][important-config]的填写：
+> * root 用户默认的 `Access Key` 以及 `Secret Key` 都为 `minioadmin`
+> * S3 服务的访问地址为 `http://$IP:9000`， 你需要通过浏览器访问 `http://$IP:9000` 来创建一个桶
+> * 关于部署的更多详细信息，你可以参考 [deploy-minio-standalone][deploy-minio-standalone]
+
+
+第 4 步：准备客户端配置文件
 ---
 
 ```shell
@@ -101,7 +132,7 @@ data_dir: /data/curvefs
 > 若 fs 已经创建请保持一致，否则挂载失败；
 > 若 fs 尚未创建则需保证 s3 信息可用，否则挂载失败。
 
-第 4 步：挂载 CurveFS 文件系统
+第 5 步：挂载 CurveFS 文件系统
 ---
 
 ```shell
@@ -150,6 +181,8 @@ $ curveadm mount /test /mnt/test --host client-host -c client.yaml
 $ curveadm umount <mount-point> --host client-host
 ```
 
+[minio]: https://github.com/minio/minio
+[deploy-minio-standalone]: https://docs.min.io/minio/baremetal/installation/deploy-minio-standalone.html
 [hosts]: https://github.com/opencurve/curveadm/wiki/hosts
 [important-config]: https://github.com/opencurve/curveadm/wiki/topology#curvefs-重要配置项
 [curvefs-client-conf]: https://github.com/opencurve/curve/blob/master/curvefs/conf/client.conf

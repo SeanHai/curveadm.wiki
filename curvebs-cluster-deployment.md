@@ -179,6 +179,7 @@ snapshotclone_services:
     listen.port: 5555
     listen.dummy_port: 8081
     listen.proxy_port: 8080
+    # server.chunkSplitSize: 8388608  # 转储chunk分片大小，default 1M，minio need >= 5M
   deploy:
     - host: ${machine1}
     - host: ${machine2}
