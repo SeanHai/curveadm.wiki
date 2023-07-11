@@ -1,37 +1,12 @@
 集群换盘
 ===
 
-* [第 1 步：提交主机列表](#第-1-步提交主机列表)
+* [第 1 步：提交新增磁盘列表](#第-1-步提交新增磁盘列表)
 * [第 2 步：格式化磁盘（CurveBS）](#第-2-步格式化磁盘)
 
-第 1 步：提交主机列表
+第 1 步：提交新增磁盘列表
 ---
 
-### 1. 添加新增机器至主机列表
-
-```shell
-$ vim hosts.yaml
-```
-
-```yaml
-global:
-  user: curve
-  ssh_port: 22
-  private_key_file: /home/curve/.ssh/id_rsa
-
-hosts:
-  - host: server-host1
-    hostname: 10.0.1.1
-  - host: server-host2
-    hostname: 10.0.1.2
-  - host: server-host3
-    hostname: 10.0.1.3
-  - host: server-host4  # 新增机器
-    hostname: 10.0.1.4
-  - host: server-host5  # 新增机器
-    hostname: 10.0.1.5
-  - host: server-host6  # 新增机器
-    hostname: 10.0.1.6
 ```
 
 ### 2. 提交主机列表
